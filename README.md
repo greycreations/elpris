@@ -65,3 +65,13 @@ Leverantörslänkar och uppgifter om grundprodukten i suppliers.json granskades 
 Nya prisrader sparar kategorin och länkarna vid insamling. Äldre sexfältsposter läses utan att ändras och kompletteras från aktuell katalog vid visning och export. Det är ingen verifiering av historiska avtalsvillkor. Behåll volymen vid uppgradering.
 
 Kör lokala regressionstester med python -m unittest. De använder en tillfällig SQLite-databas.
+
+## Årsförbrukning, elnät och kostnadsfördelning
+
+Ange din förbrukning i hela kWh. Vid 2 000, 5 000 och 20 000 kWh visas källans priser. För andra volymer används de två närmaste tillgängliga årskostnaderna för samma leverantör, produkttext, elområde, ursprung och bindningstid. En linjär modell uppskattar rörligt pris och fast avgift. Med en enda observation eller orimlig lutning/negativ avgift används närmaste jämförpris. Leverantörens billigaste produkt kan skilja mellan nivåerna. Kalkylen blir särskilt osäker utanför intervallet. CSV innehåller alltid ursprungliga observationer.
+
+Välj kommun, nätägare och huvudsäkring. Markera Räkna med i årskostnaden. Härryda och 16 A är startvärden. Kontrollera alltid fakturan. Förslagen bygger på geografiska överlapp mellan kommuner och nätområden i [Natomraden_250526](https://services2.arcgis.com/L8WLzcxhwLqd80Jx/ArcGIS/rest/services/Natomraden_250526/FeatureServer), med små gränsöverlapp bortfiltrerade. Båstad, Eslöv och Eskilstuna har manuellt kompletterade förslag. Områden kan saknas eller sakna bostadskunder. Elområde väljs separat.
+
+Automatisk hämtning av enkla säkringstariffer från Härryda Energi, Lerum Nät, Mölndal Energi Nät och Vattenfall Eldistribution sker vid start och dagligen. Källor finns i grid.py och länkas i appen. Senaste prislista sparas i /data/grid.json. Vid fel visas eventuell sparad tariff och hämtningen upprepas varje timme. För andra bolag, tariffmodeller och säkringar väljer du Egna avgifter. Avgifter i profilen är inklusive moms. Höglast, effekt och tidsdifferentiering beräknas inte automatiskt.
+
+Årskostnaden använder samma aktuella nätavgifter och skatt även när ett äldre elhandelsdatum visas. Skattesatser för hushåll 2026 och 2027 inklusive eventuell nedsättning enligt [Skatteverket](https://www.skatteverket.se/elskatt) kan justeras. För andra år anges skatt manuellt. Cirkeldiagrammet separerar moms från övriga delar och avser ditt eget avtal.

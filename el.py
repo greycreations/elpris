@@ -1,5 +1,5 @@
 from contextlib import contextmanager, closing
-import csv, io
+import csv, io, grid
 import sqlite3,json,re,html,sys,datetime,urllib.request,threading,time,os
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
@@ -95,6 +95,9 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/':
             data=(root/'app.html').read_bytes()
             typ='text/html'
+        elif self.path=='/grid':
+            data=json.dumps(grid.payload(storage)).encode()
+            typ='application/json'
         elif self.path=='/data':
             data=json.dumps(list(history())).encode()
             typ='application/json'
@@ -137,6 +140,7 @@ if __name__=='__main__':
         collect()
     else:
         server=ThreadingHTTPServer(('0.0.0.0',8764),Handler)
+        threading.Thread(target=grid.refresh,args=(storage,),daemon=True).start()
         threading.Thread(target=schedule,daemon=True).start()
         print('Elkollen körs på port 8764. Nästa dagliga kontroll kl. 18.30 lokal tid.')
         server.serve_forever()

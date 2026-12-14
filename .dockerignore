@@ -3,3 +3,5 @@
 !app.html
 !Dockerfile
 !suppliers.json
+!grid.py
+!towns.json

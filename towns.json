@@ -1,0 +1,1399 @@
+{
+ "Ale": {
+  "Ale Elförening ek för": "SE3",
+  "Lerum Nät AB": "SE3",
+  "Bjärke Energi Ek. För.": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Alingsås": {
+  "Alingsås Energi Elnät AB": "SE3",
+  "Lerum Nät AB": "SE3",
+  "Bjärke Energi Ek. För.": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Nossebroortens Energi ek för": "SE3"
+ },
+ "Alvesta": {
+  "E.ON Energidistribution AB": "SE4",
+  "Alvesta Elnät AB": "SE4"
+ },
+ "Aneby": {
+  "Jönköping Energi Nät AB": "SE3",
+  "E.ON Energidistribution AB": "SE3"
+ },
+ "Arboga": {
+  "E.ON Energidistribution AB": "SE3",
+  "Mälarenergi Elnät AB": "SE3",
+  "Linde Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Arjeplog": {
+  "Vattenfall Eldistribution AB": "SE1"
+ },
+ "Arvidsjaur": {
+  "Skellefteå Kraft Elnät AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1"
+ },
+ "Arvika": {
+  "Arvika Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Askersund": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Skyllberg Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Avesta": {
+  "Hedemora Energi AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Bengtsfors": {
+  "Bengtsfors Energi Nät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Berg": {
+  "Bergs tingslags elektriska AB": "SE2",
+  "Jämtkraft Elnät AB": "SE2",
+  "Härjeåns Nät AB": "SE2"
+ },
+ "Bjurholm": {
+  "Vattenfall Eldistribution AB": "SE2"
+ },
+ "Bjuv": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Öresundskraft Elnät AB": "SE4"
+ },
+ "Boden": {
+  "Bodens Energi Nät AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1",
+  "Luleå Energi Elnät AB": "SE1"
+ },
+ "Bollebygd": {
+  "Härryda Energi AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Bollnäs": {
+  "Falu Elnät AB": "SE3",
+  "Ellevio": "SE2"
+ },
+ "Borgholm": {
+  "E.ON Energidistribution AB": "SE4",
+  "Borgholm Energi Elnät AB": "SE4"
+ },
+ "Borlänge": {
+  "Borlänge Energi Elnät AB": "SE3",
+  "Falu Elnät AB": "SE3",
+  "Dala Energi Elnät AB": "SE3"
+ },
+ "Borås": {
+  "Herrljunga Elektriska AB": "SE3",
+  "Nätkraft Borås Infra AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Sandhult-Sandareds Elektr Ek För": "SE3"
+ },
+ "Botkyrka": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Boxholm": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Bromölla": {
+  "Bromölla Energi & Vatten AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Olofströms Kraft Nät AB": "SE4"
+ },
+ "Bräcke": {
+  "E.ON Energidistribution AB": "SE2",
+  "Jämtkraft Elnät AB": "SE2",
+  "Härjeåns Nät AB": "SE2"
+ },
+ "Burlöv": {
+  "E.ON Energidistribution AB": "SE4",
+  "Staffanstorps Energi AB": "SE4"
+ },
+ "Båstad": {
+  "Bjäre Kraft": "SE4",
+  "Södra Hallands Kraft": "SE4"
+ },
+ "Dals-Ed": {
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Danderyd": {
+  "E.ON Energidistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Degerfors": {
+  "Degerfors Elnät AB": "SE3",
+  "Karlskoga Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Dorotea": {
+  "E.ON Energidistribution AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE2",
+  "Åsele Elnät AB": "SE2"
+ },
+ "Eda": {
+  "Ellevio": "SE3"
+ },
+ "Ekerö": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Eksjö": {
+  "Eksjö Elnät AB": "SE3",
+  "E.ON Energidistribution AB": "SE3"
+ },
+ "Emmaboda": {
+  "E.ON Energidistribution AB": "SE4",
+  "Emmaboda Elnät AB": "SE4",
+  "Kraftringen Nät AB": "SE4",
+  "Rödeby Elverk ek för": "SE4"
+ },
+ "Enköping": {
+  "E.ON Energidistribution AB": "SE3",
+  "Mälarenergi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Eskilstuna": {
+  "Eskilstuna Energi och Miljö Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Eslöv": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Skånska Energi Nät AB": "SE4"
+ },
+ "Essunga": {
+  "Grästorp Energi ek för": "SE3",
+  "Bjärke Energi Ek. För.": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Nossebroortens Energi ek för": "SE3"
+ },
+ "Fagersta": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Västerbergslagens Elnät AB": "SE3"
+ },
+ "Falkenberg": {
+  "Falkenberg Energi Elnät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Varberg Energi Elnät AB": "SE3",
+  "Varbergsortens Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Varbergsortens Elkraft ek för": "SE3"
+ },
+ "Falköping": {
+  "Falbygdens Energi Nät AB": "SE3",
+  "Herrljunga Elektriska AB": "SE3",
+  "Kvänumbygdens Energi ek. för": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Sjogerstads Elektriska Distributionsförening": "SE3",
+  "Vallebygdens Energi ek för": "SE3",
+  "Skövde Energi Elnät AB": "SE3",
+  "Ulricehamns Energi Elnät AB": "SE3",
+  "Tidaholms Elnät AB": "SE3"
+ },
+ "Falun": {
+  "Borlänge Energi Elnät AB": "SE3",
+  "Falu Elnät AB": "SE3",
+  "Dala Energi Elnät AB": "SE3",
+  "Ellevio": "SE2",
+  "Sandviken Energi Elnät AB": "SE3"
+ },
+ "Filipstad": {
+  "Filipstad Energinät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Finspång": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Flen": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tekniska verken Katrineholm Nät AB": "SE3"
+ },
+ "Forshaga": {
+  "Ellevio": "SE3"
+ },
+ "Färgelanda": {
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Gagnef": {
+  "Borlänge Energi Elnät AB": "SE3",
+  "Dala Energi Elnät AB": "SE3",
+  "Västerbergslagens Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Gislaved": {
+  "E.ON Energidistribution AB": "SE4",
+  "Gislaved Energi Elnät AB": "SE3",
+  "Vaggeryds Elverk AB": "SE3"
+ },
+ "Gnesta": {
+  "Telge Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Gnosjö": {
+  "E.ON Energidistribution AB": "SE4",
+  "Gislaved Energi Elnät AB": "SE3",
+  "Värnamo Elnät AB": "SE4",
+  "Vaggeryds Elverk AB": "SE3"
+ },
+ "Gotland": {
+  "Gotlands Elnät AB": "SE3"
+ },
+ "Grums": {
+  "Ellevio": "SE3"
+ },
+ "Grästorp": {
+  "Grästorp Energi ek för": "SE3",
+  "Lidköping Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Trollhättan Energi Elnät AB": "SE3"
+ },
+ "Gullspång": {
+  "VänerEnergi AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Gällivare": {
+  "Vattenfall Eldistribution AB": "SE1",
+  "LKAB Nät AB": "SE1"
+ },
+ "Gävle": {
+  "Gävle Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE2",
+  "Sandviken Energi Elnät AB": "SE3",
+  "Årsunda Kraft o Belysningsf": "SE3"
+ },
+ "Göteborg": {
+  "Göteborg Energi Nät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Götene": {
+  "Lidköping Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Götene Elförening": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Habo": {
+  "Habo Energi Kraft AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Hagfors": {
+  "Malung-Sälens Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Hallsberg": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Skyllberg Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Hallstahammar": {
+  "Mälarenergi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Halmstad": {
+  "E.ON Energidistribution AB": "SE4",
+  "Halmstads Energi och Miljö Nät AB": "SE4",
+  "Södra Hallands Kraft ekonomisk förening": "SE4"
+ },
+ "Hammarö": {
+  "Ellevio": "SE3"
+ },
+ "Haninge": {
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Haparanda": {
+  "Övertorneå Energi AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1"
+ },
+ "Heby": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Upplands Energi": "SE3",
+  "Sala-Heby Energi Elnät AB": "SE3"
+ },
+ "Hedemora": {
+  "Falu Elnät AB": "SE3",
+  "Hedemora Energi AB": "SE3",
+  "Hofors Elverk AB": "SE3",
+  "Dala Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Helsingborg": {
+  "E.ON Energidistribution AB": "SE4",
+  "Höganäs Energi Elnät AB": "SE4",
+  "Öresundskraft Elnät AB": "SE4"
+ },
+ "Herrljunga": {
+  "Falbygdens Energi Nät AB": "SE3",
+  "Herrljunga Elektriska AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ulricehamns Energi Elnät AB": "SE3"
+ },
+ "Hjo": {
+  "Almnäs Elnät AB": "SE3",
+  "Hjo Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Hofors": {
+  "Hofors Elverk AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Sandviken Energi Elnät AB": "SE3"
+ },
+ "Huddinge": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Hudiksvall": {
+  "Ljusdal Elnät AB": "SE2",
+  "E.ON Energidistribution AB": "SE2",
+  "Ellevio": "SE2"
+ },
+ "Hultsfred": {
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Hylte": {
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Hällefors": {
+  "Karlskoga Elnät AB": "SE3",
+  "E.ON Energidistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Härjedalen": {
+  "Bergs tingslags elektriska AB": "SE2",
+  "Härjeåns Nät AB": "SE2",
+  "Ellevio": "SE3"
+ },
+ "Härnösand": {
+  "Härnösand Elnät AB": "SE2",
+  "E.ON Energidistribution AB": "SE2"
+ },
+ "Härryda": {
+  "Härryda Energi AB": "SE3",
+  "Lerum Nät AB": "SE3",
+  "Mölndal Energi Nät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Hässleholm": {
+  "Brittedals Elnät ek för": "SE4",
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Mellerst Skånes Kraft, ek för": "SE4"
+ },
+ "Håbo": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Höganäs": {
+  "Höganäs Energi Elnät AB": "SE4"
+ },
+ "Högsby": {
+  "E.ON Energidistribution AB": "SE4",
+  "Ålem Energi Elnät AB": "SE4",
+  "Nybro Elnät AB": "SE4"
+ },
+ "Hörby": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Sjöbo Elnät AB": "SE4",
+  "Mellerst Skånes Kraft, ek för": "SE4"
+ },
+ "Höör": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Mellerst Skånes Kraft, ek för": "SE4"
+ },
+ "Jokkmokk": {
+  "Bodens Energi Nät AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1"
+ },
+ "Järfälla": {
+  "E.ON Energidistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Jönköping": {
+  "Jönköping Energi Nät AB": "SE3",
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Östra Kinds Elkraft": "SE3",
+  "Vaggeryds Elverk AB": "SE3"
+ },
+ "Kalix": {
+  "Vattenfall Eldistribution AB": "SE1",
+  "Töre Energi ek. för.": "SE1",
+  "Luleå Energi Elnät AB": "SE1"
+ },
+ "Kalmar": {
+  "E.ON Energidistribution AB": "SE4",
+  "Kraftringen Nät AB": "SE4",
+  "Kalmar Energi Elnät AB": "SE4",
+  "Nybro Elnät AB": "SE4"
+ },
+ "Karlsborg": {
+  "Karlsborgs Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Karlshamn": {
+  "E.ON Energidistribution AB": "SE4",
+  "Kraftringen Nät AB": "SE4",
+  "Olofströms Kraft Nät AB": "SE4",
+  "Karlshamn Elnät AB": "SE4"
+ },
+ "Karlskoga": {
+  "Karlskoga Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Karlskrona": {
+  "E.ON Energidistribution AB": "SE4",
+  "Kraftringen Nät AB": "SE4",
+  "Affärsverken Elnät AB": "SE4",
+  "Rödeby Elverk ek för": "SE4"
+ },
+ "Karlstad": {
+  "Karlstads El- och Stadsnät": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Katrineholm": {
+  "Eskilstuna Energi och Miljö AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tekniska verken Katrineholm Nät AB": "SE3"
+ },
+ "Kil": {
+  "Ellevio": "SE3"
+ },
+ "Kinda": {
+  "E.ON Energidistribution AB": "SE3"
+ },
+ "Kiruna": {
+  "Jukkasjärvi Sockens Belysningsförening": "SE1",
+  "Vattenfall Eldistribution AB": "SE1",
+  "LKAB Nät AB": "SE1"
+ },
+ "Klippan": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Knivsta": {
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Kramfors": {
+  "E.ON Energidistribution AB": "SE2",
+  "Härnösand Elnät AB": "SE2"
+ },
+ "Kristianstad": {
+  "C4 Elnät AB": "SE4",
+  "Brittedals Elnät ek för": "SE4",
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Olofströms Kraft Nät AB": "SE4",
+  "Mellerst Skånes Kraft, ek för": "SE4",
+  "Olseröds Elektriska Distributionsförening u.p.a.": "SE4"
+ },
+ "Kristinehamn": {
+  "Kristinehamns Elnät AB": "SE3",
+  "Karlskoga Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Krokom": {
+  "E.ON Energidistribution AB": "SE2",
+  "Jämtkraft Elnät AB": "SE2",
+  "Blåsjön Nät AB": "SE2"
+ },
+ "Kumla": {
+  "E.ON Energidistribution AB": "SE3"
+ },
+ "Kungsbacka": {
+  "E.ON Energidistribution AB": "SE3",
+  "Varberg Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Kungsör": {
+  "Mälarenergi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Kungälv": {
+  "Kungälv Energi AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Kävlinge": {
+  "Landskrona Energi AB": "SE4",
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Skånska Energi Nät AB": "SE4"
+ },
+ "Köping": {
+  "Mälarenergi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Laholm": {
+  "E.ON Energidistribution AB": "SE4",
+  "Södra Hallands Kraft ekonomisk förening": "SE4",
+  "Öresundskraft Elnät AB": "SE4"
+ },
+ "Landskrona": {
+  "Landskrona Energi AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Öresundskraft Elnät AB": "SE4"
+ },
+ "Laxå": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Lekeberg": {
+  "E.ON Energidistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Leksand": {
+  "Falu Elnät AB": "SE3",
+  "Dala Energi Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Lerum": {
+  "Härryda Energi AB": "SE3",
+  "Lerum Nät AB": "SE3",
+  "Bjärke Energi Ek. För.": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Partille Energi Nät AB": "SE3"
+ },
+ "Lessebo": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Lidingö": {
+  "Ellevio": "SE3"
+ },
+ "Lidköping": {
+  "Grästorp Energi ek för": "SE3",
+  "Kvänumbygdens Energi ek. för": "SE3",
+  "Lidköping Elnät AB": "SE3",
+  "Götene Elförening": "SE3",
+  "Vara Energi ek.för": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Lilla Edet": {
+  "Hjärtums Elförening ek för": "SE3",
+  "Kungälv Energi AB": "SE3",
+  "Ale Elförening ek för": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Bjärke Energi Ek. För.": "SE3",
+  "Uddevalla Energi Elnät AB": "SE3",
+  "Trollhättan Energi Elnät AB": "SE3"
+ },
+ "Lindesberg": {
+  "E.ON Energidistribution AB": "SE3",
+  "Mälarenergi Elnät AB": "SE3",
+  "Linde Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3",
+  "Västerbergslagens Elnät AB": "SE3"
+ },
+ "Linköping": {
+  "Mjölby Kraftnät AB": "SE3",
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tekniska verken Linköping Nät AB": "SE3",
+  "Sturefors Eldistribution AB": "SE3"
+ },
+ "Ljungby": {
+  "E.ON Energidistribution AB": "SE4",
+  "Ljungby Energinät AB": "SE4"
+ },
+ "Ljusdal": {
+  "Ljusdal Elnät AB": "SE2",
+  "Härjeåns Nät AB": "SE2",
+  "Ellevio": "SE2"
+ },
+ "Ljusnarsberg": {
+  "E.ON Energidistribution AB": "SE3",
+  "Ellevio": "SE3",
+  "Västerbergslagens Elnät AB": "SE3"
+ },
+ "Lomma": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Ludvika": {
+  "Borlänge Energi Elnät AB": "SE3",
+  "Ellevio": "SE3",
+  "Västerbergslagens Elnät AB": "SE3"
+ },
+ "Luleå": {
+  "Bodens Energi Nät AB": "SE1",
+  "Pite Energi AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1",
+  "Luleå Energi Elnät AB": "SE1"
+ },
+ "Lund": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Skånska Energi Nät AB": "SE4",
+  "Sjöbo Elnät AB": "SE4",
+  "Staffanstorps Energi AB": "SE4"
+ },
+ "Lycksele": {
+  "Skellefteå Kraft Elnät AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE2"
+ },
+ "Lysekil": {
+  "LEVA Nät AB": "SE3",
+  "Västra Orusts Energitjänst ek. för.": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Malmö": {
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Malung-Sälen": {
+  "Malung-Sälens Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Malå": {
+  "Skellefteå Kraft Elnät AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1"
+ },
+ "Mariestad": {
+  "Götene Elförening": "SE3",
+  "VänerEnergi AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Mark": {
+  "Härryda Energi AB": "SE3",
+  "Varberg Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3",
+  "Varbergsortens Elkraft ek för": "SE3"
+ },
+ "Markaryd": {
+  "E.ON Energidistribution AB": "SE4",
+  "Södra Hallands Kraft ekonomisk förening": "SE4"
+ },
+ "Mellerud": {
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Mjölby": {
+  "Mjölby Kraftnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tekniska verken Linköping Nät AB": "SE3"
+ },
+ "Mora": {
+  "Dala Energi Elnät AB": "SE3",
+  "Malung-Sälens Elnät AB": "SE3",
+  "Härjeåns Nät AB": "SE2",
+  "Ellevio": "SE3"
+ },
+ "Motala": {
+  "Mjölby Kraftnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tekniska verken Linköping Nät AB": "SE3"
+ },
+ "Mullsjö": {
+  "Falbygdens Energi Nät AB": "SE3",
+  "Habo Energi Kraft AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Munkedal": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Munkfors": {
+  "Ellevio": "SE3"
+ },
+ "Mölndal": {
+  "Härryda Energi AB": "SE3",
+  "Mölndal Energi Nät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Mönsterås": {
+  "E.ON Energidistribution AB": "SE4",
+  "Oskarshamn Energi Nät AB": "SE4",
+  "Ålem Energi Elnät AB": "SE4"
+ },
+ "Mörbylånga": {
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Nacka": {
+  "Nacka Energi AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3",
+  "Boo Energi ek. för": "SE3"
+ },
+ "Nora": {
+  "E.ON Energidistribution AB": "SE3",
+  "Linde Energi Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Norberg": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Sala-Heby Energi Elnät AB": "SE3",
+  "Västerbergslagens Elnät AB": "SE3"
+ },
+ "Nordanstig": {
+  "E.ON Energidistribution AB": "SE2",
+  "Härjeåns Nät AB": "SE2",
+  "Ellevio": "SE2"
+ },
+ "Nordmaling": {
+  "Vattenfall Eldistribution AB": "SE2"
+ },
+ "Norrköping": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tekniska verken Linköping Nät AB": "SE3"
+ },
+ "Norrtälje": {
+  "E.ON Energidistribution AB": "SE3",
+  "Norrtälje Energi AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3",
+  "Hallstaviks Elverk ek för": "SE3"
+ },
+ "Norsjö": {
+  "Skellefteå Kraft Elnät AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE1"
+ },
+ "Nybro": {
+  "E.ON Energidistribution AB": "SE4",
+  "Nybro Elnät AB": "SE4"
+ },
+ "Nykvarn": {
+  "Telge Elnät AB": "SE3",
+  "SEVAB Nät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Nyköping": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Oxelö Energi AB": "SE3"
+ },
+ "Nynäshamn": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Nässjö": {
+  "E.ON Energidistribution AB": "SE3",
+  "Njudung Sävsjö Elnät AB": "SE3",
+  "Nässjö Affärsverk Elnät AB": "SE3"
+ },
+ "Ockelbo": {
+  "Falu Elnät AB": "SE3",
+  "Gävle Energi Elnät AB": "SE3",
+  "Ellevio": "SE2",
+  "Sandviken Energi Elnät AB": "SE3"
+ },
+ "Olofström": {
+  "E.ON Energidistribution AB": "SE4",
+  "Olofströms Kraft Nät AB": "SE4"
+ },
+ "Orsa": {
+  "Dala Energi Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Orust": {
+  "Västra Orusts Energitjänst ek. för.": "SE3",
+  "Uddevalla Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Osby": {
+  "Brittedals Elnät ek för": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Olofströms Kraft Nät AB": "SE4"
+ },
+ "Oskarshamn": {
+  "E.ON Energidistribution AB": "SE4",
+  "Oskarshamn Energi Nät AB": "SE4"
+ },
+ "Ovanåker": {
+  "Falu Elnät AB": "SE3",
+  "Ellevio": "SE2"
+ },
+ "Oxelösund": {
+  "Oxelö Energi AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Pajala": {
+  "Vattenfall Eldistribution AB": "SE1"
+ },
+ "Partille": {
+  "Partille Energi Nät AB": "SE3"
+ },
+ "Perstorp": {
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Piteå": {
+  "Skellefteå Kraft Elnät AB": "SE1",
+  "Pite Energi AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1",
+  "Luleå Energi Elnät AB": "SE1"
+ },
+ "Ragunda": {
+  "E.ON Energidistribution AB": "SE2",
+  "Härjeåns Nät AB": "SE2"
+ },
+ "Robertsfors": {
+  "Skellefteå Kraft Elnät AB": "SE2",
+  "Umeå Energi Elnät AB": "SE2"
+ },
+ "Ronneby": {
+  "E.ON Energidistribution AB": "SE4",
+  "Kraftringen Nät AB": "SE4",
+  "Rödeby Elverk ek för": "SE4",
+  "Ronneby Miljö o Teknik AB": "SE4"
+ },
+ "Rättvik": {
+  "Falu Elnät AB": "SE3",
+  "Dala Energi Elnät AB": "SE3",
+  "Ellevio": "SE2"
+ },
+ "Sala": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Sala-Heby Energi Elnät AB": "SE3"
+ },
+ "Salem": {
+  "Telge Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Sandviken": {
+  "Gävle Energi Elnät AB": "SE3",
+  "Hofors Elverk AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE2",
+  "Sandviken Energi Elnät AB": "SE3",
+  "Årsunda Kraft o Belysningsf": "SE3"
+ },
+ "Sigtuna": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Simrishamn": {
+  "E.ON Energidistribution AB": "SE4",
+  "Österlens Kraft AB": "SE4",
+  "Olseröds Elektriska Distributionsförening u.p.a.": "SE4"
+ },
+ "Sjöbo": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Skånska Energi Nät AB": "SE4",
+  "Sjöbo Elnät AB": "SE4"
+ },
+ "Skara": {
+  "Kvänumbygdens Energi ek. för": "SE3",
+  "Lidköping Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Götene Elförening": "SE3",
+  "Skara Elnät AB": "SE3",
+  "Vallebygdens Energi ek för": "SE3",
+  "Skövde Energi Elnät AB": "SE3"
+ },
+ "Skellefteå": {
+  "Skellefteå Kraft Elnät AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE1"
+ },
+ "Skinnskatteberg": {
+  "Mälarenergi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Västerbergslagens Elnät AB": "SE3"
+ },
+ "Skurup": {
+  "E.ON Energidistribution AB": "SE4",
+  "Skurups Elverk AB": "SE4",
+  "Ystad Energi Elnät AB": "SE4"
+ },
+ "Skövde": {
+  "Falbygdens Energi Nät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Götene Elförening": "SE3",
+  "Sjogerstads Elektriska Distributionsförening": "SE3",
+  "Vallebygdens Energi ek för": "SE3",
+  "Skövde Energi Elnät AB": "SE3",
+  "Ellevio": "SE3",
+  "Tibro Elnät AB": "SE3"
+ },
+ "Smedjebacken": {
+  "Borlänge Energi Elnät AB": "SE3",
+  "Dala Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Smedjebacken Energi Nät AB": "SE3",
+  "Västerbergslagens Elnät AB": "SE3"
+ },
+ "Sollefteå": {
+  "E.ON Energidistribution AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE2"
+ },
+ "Sollentuna": {
+  "E.ON Energidistribution AB": "SE3",
+  "Sollentuna Energi AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Solna": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Sorsele": {
+  "Skellefteå Kraft Elnät AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1"
+ },
+ "Sotenäs": {
+  "LEVA Nät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Staffanstorp": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Skånska Energi Nät AB": "SE4",
+  "Staffanstorps Energi AB": "SE4"
+ },
+ "Stenungsund": {
+  "Kungälv Energi AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Uddevalla Energi Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Stockholm": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Storfors": {
+  "Karlskoga Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Storuman": {
+  "Vattenfall Eldistribution AB": "SE2",
+  "Skellefteå Kraft Elnät AB": "SE2"
+ },
+ "Strängnäs": {
+  "Telge Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "SEVAB Nät AB": "SE3"
+ },
+ "Strömstad": {
+  "Ellevio": "SE3"
+ },
+ "Strömsund": {
+  "E.ON Energidistribution AB": "SE2",
+  "Jämtkraft Elnät AB": "SE2",
+  "Härjeåns Nät AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE2",
+  "Blåsjön Nät AB": "SE2"
+ },
+ "Sundbyberg": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Sundsvall": {
+  "E.ON Energidistribution AB": "SE2",
+  "Härjeåns Nät AB": "SE2",
+  "Sundsvall Elnät AB": "SE2"
+ },
+ "Sunne": {
+  "Ellevio": "SE3"
+ },
+ "Surahammar": {
+  "Mälarenergi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Svalöv": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Öresundskraft Elnät AB": "SE4"
+ },
+ "Svedala": {
+  "E.ON Energidistribution AB": "SE4",
+  "Skånska Energi Nät AB": "SE4",
+  "Staffanstorps Energi AB": "SE4"
+ },
+ "Svenljunga": {
+  "E.ON Energidistribution AB": "SE4",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Säffle": {
+  "Lidköping Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Säter": {
+  "Borlänge Energi Elnät AB": "SE3",
+  "Falu Elnät AB": "SE3",
+  "Dala Energi Elnät AB": "SE3",
+  "Västerbergslagens Elnät AB": "SE3"
+ },
+ "Sävsjö": {
+  "E.ON Energidistribution AB": "SE4",
+  "Njudung Sävsjö Elnät AB": "SE3"
+ },
+ "Söderhamn": {
+  "Ellevio": "SE2",
+  "Söderhamn Elnät AB": "SE2"
+ },
+ "Söderköping": {
+  "E.ON Energidistribution AB": "SE3"
+ },
+ "Södertälje": {
+  "Telge Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Sölvesborg": {
+  "E.ON Energidistribution AB": "SE4",
+  "Olofströms Kraft Nät AB": "SE4",
+  "Sölvesborgs Energi & Vatten AB": "SE4"
+ },
+ "Tanum": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Tibro": {
+  "Karlsborgs Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tibro Elnät AB": "SE3"
+ },
+ "Tidaholm": {
+  "Falbygdens Energi Nät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Sjogerstads Elektriska Distributionsförening": "SE3",
+  "Tidaholms Elnät AB": "SE3"
+ },
+ "Tierp": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Upplands Energi": "SE3"
+ },
+ "Timrå": {
+  "Härnösand Elnät AB": "SE2",
+  "E.ON Energidistribution AB": "SE2",
+  "Sundsvall Elnät AB": "SE2"
+ },
+ "Tingsryd": {
+  "E.ON Energidistribution AB": "SE4",
+  "Kraftringen Nät AB": "SE4"
+ },
+ "Tjörn": {
+  "Västra Orusts Energitjänst ek. för.": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Tomelilla": {
+  "E.ON Energidistribution AB": "SE4",
+  "Österlens Kraft AB": "SE4",
+  "Olseröds Elektriska Distributionsförening u.p.a.": "SE4"
+ },
+ "Torsby": {
+  "Malung-Sälens Elnät AB": "SE3",
+  "Näckåns Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Torsås": {
+  "E.ON Energidistribution AB": "SE4",
+  "Kraftringen Nät AB": "SE4"
+ },
+ "Tranemo": {
+  "E.ON Energidistribution AB": "SE3",
+  "Gislaved Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Östra Kinds Elkraft": "SE3"
+ },
+ "Tranås": {
+  "Jönköping Energi Nät AB": "SE3",
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tranås Energi AB": "SE3"
+ },
+ "Trelleborg": {
+  "E.ON Energidistribution AB": "SE4",
+  "Trelleborg Elnät AB\r\n": "SE4"
+ },
+ "Trollhättan": {
+  "Bjärke Energi Ek. För.": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Trollhättan Energi Elnät AB": "SE3"
+ },
+ "Trosa": {
+  "Telge Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Tyresö": {
+  "Nacka Energi AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Täby": {
+  "Ellevio": "SE3"
+ },
+ "Töreboda": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "VänerEnergi AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Uddevalla": {
+  "LEVA Nät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Uddevalla Energi Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Ulricehamn": {
+  "Falbygdens Energi Nät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Östra Kinds Elkraft": "SE3",
+  "Ulricehamns Energi Elnät AB": "SE3"
+ },
+ "Umeå": {
+  "Skellefteå Kraft Elnät AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE2",
+  "Umeå Energi Elnät AB": "SE2"
+ },
+ "Upplands Väsby": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Upplands-Bro": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Uppsala": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Upplands Energi": "SE3",
+  "Sala-Heby Energi Elnät AB": "SE3"
+ },
+ "Uppvidinge": {
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Vadstena": {
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Vaggeryd": {
+  "Jönköping Energi Nät AB": "SE3",
+  "E.ON Energidistribution AB": "SE4",
+  "Värnamo Elnät AB": "SE4",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Vaggeryds Elverk AB": "SE3"
+ },
+ "Valdemarsvik": {
+  "E.ON Energidistribution AB": "SE3"
+ },
+ "Vallentuna": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Vansbro": {
+  "Malung-Sälens Elnät AB": "SE3",
+  "Västerbergslagens Elnät AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Vara": {
+  "Grästorp Energi ek för": "SE3",
+  "Herrljunga Elektriska AB": "SE3",
+  "Kvänumbygdens Energi ek. för": "SE3",
+  "Lidköping Elnät AB": "SE3",
+  "Vara Energi ek.för": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Nossebroortens Energi ek för": "SE3"
+ },
+ "Varberg": {
+  "E.ON Energidistribution AB": "SE4",
+  "Varberg Energi Elnät AB": "SE3",
+  "Varbergsortens Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3",
+  "Varbergsortens Elkraft ek för": "SE3"
+ },
+ "Vaxholm": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Boo Energi ek. för": "SE3"
+ },
+ "Vellinge": {
+  "E.ON Energidistribution AB": "SE4",
+  "Trelleborg Elnät AB\r\n": "SE4"
+ },
+ "Vetlanda": {
+  "E.ON Energidistribution AB": "SE4",
+  "Njudung Vetlanda Elnät AB": "SE3"
+ },
+ "Vilhelmina": {
+  "E.ON Energidistribution AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE2",
+  "Skellefteå Kraft Elnät AB": "SE2",
+  "Blåsjön Nät AB": "SE2"
+ },
+ "Vimmerby": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vimmerby Energi Nät AB": "SE3"
+ },
+ "Vindeln": {
+  "Skellefteå Kraft Elnät AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE2"
+ },
+ "Vingåker": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tekniska verken Katrineholm Nät AB": "SE3"
+ },
+ "Vänersborg": {
+  "Grästorp Energi ek för": "SE3",
+  "Uddevalla Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Trollhättan Energi Elnät AB": "SE3"
+ },
+ "Vännäs": {
+  "Vattenfall Eldistribution AB": "SE2",
+  "Umeå Energi Elnät AB": "SE2"
+ },
+ "Värmdö": {
+  "E.ON Energidistribution AB": "SE3",
+  "Nacka Energi AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Boo Energi ek. för": "SE3"
+ },
+ "Värnamo": {
+  "E.ON Energidistribution AB": "SE4",
+  "Värnamo Elnät AB": "SE4"
+ },
+ "Västervik": {
+  "E.ON Energidistribution AB": "SE3",
+  "Västerviks Kraft Elnät AB": "SE3"
+ },
+ "Västerås": {
+  "Mälarenergi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "SEVAB Nät AB": "SE3"
+ },
+ "Växjö": {
+  "E.ON Energidistribution AB": "SE4",
+  "Alvesta Elnät AB": "SE4",
+  "Växjö Energi Elnät AB": "SE4"
+ },
+ "Vårgårda": {
+  "Alingsås Energi Elnät AB": "SE3",
+  "Herrljunga Elektriska AB": "SE3",
+  "Bjärke Energi Ek. För.": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Ydre": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Tranås Energi AB": "SE3"
+ },
+ "Ystad": {
+  "E.ON Energidistribution AB": "SE4",
+  "Sjöbo Elnät AB": "SE4",
+  "Ystad Energi Elnät AB": "SE4"
+ },
+ "Älmhult": {
+  "E.ON Energidistribution AB": "SE4"
+ },
+ "Älvdalen": {
+  "Malung-Sälens Elnät AB": "SE3",
+  "Härjeåns Nät AB": "SE2",
+  "Ellevio": "SE3"
+ },
+ "Älvkarleby": {
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Älvsbyn": {
+  "Bodens Energi Nät AB": "SE1",
+  "Pite Energi AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1",
+  "Luleå Energi Elnät AB": "SE1"
+ },
+ "Ängelholm": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Södra Hallands Kraft ekonomisk förening": "SE4",
+  "Öresundskraft Elnät AB": "SE4",
+  "Bjäre Kraft Elnät AB": "SE4"
+ },
+ "Åmål": {
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Ånge": {
+  "Bergs tingslags elektriska AB": "SE2",
+  "E.ON Energidistribution AB": "SE2",
+  "Härjeåns Nät AB": "SE2"
+ },
+ "Åre": {
+  "Bergs tingslags elektriska AB": "SE2",
+  "Jämtkraft Elnät AB": "SE2"
+ },
+ "Årjäng": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Åsele": {
+  "E.ON Energidistribution AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE2",
+  "Skellefteå Kraft Elnät AB": "SE2",
+  "Åsele Elnät AB": "SE2"
+ },
+ "Åstorp": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Öresundskraft Elnät AB": "SE4"
+ },
+ "Åtvidaberg": {
+  "E.ON Energidistribution AB": "SE3"
+ },
+ "Öckerö": {
+  "Ellevio": "SE3"
+ },
+ "Ödeshög": {
+  "Jönköping Energi Nät AB": "SE3",
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3"
+ },
+ "Örebro": {
+  "E.ON Energidistribution AB": "SE3",
+  "Linde Energi Elnät AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Örkelljunga": {
+  "Kraftringen Nät AB": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Södra Hallands Kraft ekonomisk förening": "SE4"
+ },
+ "Örnsköldsvik": {
+  "E.ON Energidistribution AB": "SE2",
+  "Vattenfall Eldistribution AB": "SE2",
+  "Övik Energi Nät AB": "SE2"
+ },
+ "Östersund": {
+  "E.ON Energidistribution AB": "SE2",
+  "Bergs tingslags elektriska AB": "SE2",
+  "Jämtkraft Elnät AB": "SE2",
+  "Härjeåns Nät AB": "SE2"
+ },
+ "Österåker": {
+  "E.ON Energidistribution AB": "SE3",
+  "Vattenfall Eldistribution AB": "SE3",
+  "Ellevio": "SE3"
+ },
+ "Östhammar": {
+  "Vattenfall Eldistribution AB": "SE3",
+  "Upplands Energi": "SE3"
+ },
+ "Östra Göinge": {
+  "Brittedals Elnät ek för": "SE4",
+  "E.ON Energidistribution AB": "SE4",
+  "Olofströms Kraft Nät AB": "SE4"
+ },
+ "Överkalix": {
+  "Vattenfall Eldistribution AB": "SE1",
+  "Luleå Energi Elnät AB": "SE1"
+ },
+ "Övertorneå": {
+  "Övertorneå Energi AB": "SE1",
+  "Vattenfall Eldistribution AB": "SE1"
+ }
+}

@@ -8,6 +8,10 @@ th button:after{content:" ↕"}th[aria-sort=ascending] button:after{content:" �
 svg{height:auto;min-width:560px}svg text{font:14px system-ui;fill:#516964}
 td a{text-underline-offset:4px}td a:hover,button:hover{color:#008268}
 td small{display:block}.row label{min-width:130px}#chart details{padding:0}
+#ring{width:218px;height:218px;border-radius:50%;display:grid;place-items:center}
+#ring div{width:145px;height:145px;border-radius:50%;display:grid;align-content:center;background:white;text-align:center}
+#parts{line-height:2;font-variant-numeric:tabular-nums}input:read-only:not([type=checkbox]){background:#edf3ee}
+#netnote{font-weight:600}#source{color:#185448}
 </style>
 <header>ϟ Elkollen <small id="stamp"></small></header><h1>Jämför elavtal</h1>
 <details id="settings" open><summary id="summary">Ditt avtal</summary>
@@ -17,11 +21,32 @@ td small{display:block}.row label{min-width:130px}#chart details{padding:0}
 <label>Elpris i öre/kWh<input id="price" type=number step=any required placeholder="Ditt snitt inkl. påslag"></label>
 <label>Fast avgift i kr/mån<input id="fee" type=number step=any min=0 required placeholder="Ange även om 0"></label>
 <label>Elområde<select id="area"><option>SE1<option>SE2<option selected>SE3<option>SE4</select></label>
-<label>Årsförbrukning i kWh<select id="usage"><option value="2000">2 000<option value="5000" selected>5 000<option value="20000">20 000</select></label>
+<label>Årsförbrukning i kWh<input id="usage" type="number" min="1" step="1" required value="5000"></label>
 <label>Sök fast pris<select id="term"><option value="0">Alla bindningstider<option value="1">1 år<option value="2">2 år<option value="3">3 år</select></label>
 </form>
 <p>Ange elhandelspriser inklusive moms. För tim- och kvartspris kan du dela årets elhandelskostnad efter avdrag för fasta avgifter med antalet kWh och multiplicera med 100. Utelämna elnät och energiskatt. Uppgifterna sparas automatiskt i den här webbläsaren.</p></details>
+<section id="network">
+<div class="row"><h2>Elnät och skatt</h2><label><input id="include" type="checkbox" style="display:inline;width:auto"> Räkna med i årskostnaden</label></div>
+<div class="grid">
+<label>Kommun<select id="town"></select></label>
+<label>Nätägare<select id="owner"></select></label>
+<label>Huvudsäkring<select id="fuse"></select></label>
+<label>Prismodell<select id="mode"><option value="auto">Automatisk · enkeltariff</option><option value="manual">Egna avgifter</option></select></label>
+</div>
+<p id="source"></p>
+<div class="grid">
+<label>Abonnemang · kr/år<input type="number" step="any" min="0" id="fixed"></label>
+<label>Överföring · öre/kWh<input type="number" step="any" min="0" id="transfer"></label>
+<label>Övrigt inkl. effekt · kr/år<input type="number" step="any" min="0" id="extra" value="0"></label>
+<label>Energiskatt · öre/kWh<input type="number" step="any" min="0" id="tax"></label>
+</div>
+<p>Alla belopp ovan inkluderar moms. Nätägare är förslag utifrån kartgränser. Kontrollera din faktura och elområde. Vid tidstariff anger du eget viktat överföringspris. Ange eventuell effektavgift som uppskattad årskostnad. <a href="https://www.skatteverket.se/elskatt" target="_blank" rel="noopener">Skatteverket ↗</a></p>
+<div id="netnote" aria-live="polite"></div>
+</section>
 <div id="error"></div><div class="grid" id="cards"></div>
+<section id="breakdown" hidden><h2>Din årskostnad</h2><div class="row" style="justify-content:space-evenly"><div id="ring"></div><div id="parts"></div></div><p id="costnote"></p></section>
+<p id="estimate"></p>
+
 
 <section>
 <div class="row"><h2>Fasta elavtal</h2><a class="download" href="/priser.csv" download>↓ Hela prisloggen · CSV</a></div>
@@ -133,25 +158,156 @@ function draw(points){
     for(const cell of [p.date,p.count,...p.values.map(fmt)])add(row,'td',cell)
   }
 }
+let gridData,config=JSON.parse(localStorage.elgrid||'{}')
+const gridKeys=['town','owner','fuse','mode','fixed','transfer','extra','tax']
+function options(id,names,value){
+  const node=el(id)
+  node.replaceChildren(...names.map(n=>new Option(n,n)))
+  node.value=names.includes(value)?value:names[0]
+}
+function setupGrid(change){
+  if(!gridData)return
+  const init=change==='init'
+  if(init){
+    options('town',Object.keys(gridData.towns).sort((a,b)=>a.localeCompare(b,'sv')),config.town||'Härryda')
+    el('include').checked=!!config.include
+    for(const k of ['mode','extra','tax','fixed','transfer'])if(config[k]!=null)el(k).value=config[k]
+  }
+  const town=el('town').value
+  if(init||change==='town'||gridData.year!==config.year){
+    const owners=Object.keys(gridData.towns[town])
+    options('owner',[...owners,'Annan nätägare'],change==='town'?owners[0]:config.owner)
+    if(!init||config.tax==null||gridData.year!==config.year){
+      const tax={2026:36,2027:36.2}[gridData.year]
+      el('tax').value=tax?((tax-(gridData.north.includes(town)?9.6:0))*1.25).toFixed(2):''
+    }
+  }
+  const owner=el('owner').value
+  const rate=gridData.prices[owner]
+  if(init||change==='town'||change==='owner'){
+    options('fuse',['16A','16A lgh','20A','25A','35A','50A','63A','Annan'],init?config.fuse:'16A')
+    if(!init){
+      el('extra').value=0
+      el('mode').value='auto'
+    }
+  }
+  const fuse=el('fuse').value
+  const auto=el('mode').value==='auto'
+  if(auto||['town','owner','fuse'].includes(change)){
+    el('fixed').value=auto?(rate?.fixed?.[fuse]??''):''
+    el('transfer').value=auto&&rate?.fixed?.[fuse]!=null?rate.rate:''
+  }
+  for(const k of ['fixed','transfer'])el(k).readOnly=auto
+  const source=el('source')
+  source.replaceChildren()
+  if(rate?.url)link(source,'Prislista ↗',rate.url)
+  if(owner==='Ellevio')link(source,'Ellevios prislista juni 2026 ↗','https://www.ellevio.se/globalassets/content/priserabonnemang-pdf/2026/sakring/sakringsabonnemang-16-63a_260601.pdf')
+  if(gridData.towns[town][owner]&&gridData.towns[town][owner]!==el('area').value)source.append(' Kontrollera valt elområde i Ditt avtal. ')
+  if(!auto)source.append(' Egna avgifter används. Kontrollera uppgifterna mot fakturan.')
+  else if(!el('fixed').value)source.append(' Inget automatiskt pris för valet. Välj Egna avgifter eller kontrollera säkringen.')
+  else source.append(' Gäller från '+rate.valid+' · Hämtad '+rate.date+(rate.error?' · Uppdateringen misslyckades, sparat pris visas.':''))
+  config=Object.fromEntries(gridKeys.map(k=>[k,el(k).value]))
+  config.include=el('include').checked
+  config.year=gridData.year
+  localStorage.elgrid=JSON.stringify(config)
+}
+function network(usage){
+  const active=el('include').checked
+  const valid=['fixed','transfer','extra','tax'].every(k=>el(k).value!==''&&el(k).checkValidity())
+  const note=el('netnote')
+  if(!gridData){note.textContent='Väntar på nätuppgifter…';return null}
+  note.textContent=active?'Fyll i alla nätavgifter och skatt. Visar bara elhandel tills dess.':'Jämförelsen visar bara elhandel.'
+  if(!valid||!usage)return null
+  const fixed=+config.fixed,transfer=config.transfer*usage/100,extra=+config.extra,tax=config.tax*usage/100
+  const total=fixed+transfer+tax+extra
+  note.textContent='Nät '+fmt(fixed+transfer+extra)+' kr/år · varav överföring '+fmt(transfer)+' kr · Energiskatt '+fmt(tax)+' kr/år'+(active?' · Ingår i årspriserna':' · Ingår inte i årspriserna')
+  return active?{fixed,transfer,extra,tax,total}:null
+}
+function breakdown(p,net,base){
+  el('breakdown').hidden=!net||base===null
+  if(!net||base===null)return
+  const total=base+net.total
+  const amounts=[p.price*p.usage/100,p.fee*12,net.fixed,net.transfer,net.extra,net.tax].map(v=>v/1.25)
+  amounts.push(total/5)
+  const labels=['Elhandel','Fast avgift elhandel','Nätabonnemang','Elöverföring','Övriga nätavgifter','Energiskatt','Moms']
+  const colors=['#14574d','#5f9b37','#456ac2','#66bbbd','#ae598e','#cb6925','#e7ba44']
+  const parts=el('parts'),ring=el('ring')
+  parts.replaceChildren()
+  const positive=total>0&&amounts.every(v=>v>=0)
+  let offset=0,stops=[]
+  amounts.forEach((v,i)=>{
+    if(!v)return
+    const share=positive?v/total*100:0
+    stops.push(colors[i]+' '+offset+'% '+(offset+share)+'%')
+    offset+=share
+    const line=add(parts,'div')
+    add(line,'span','● ').style.color=colors[i]
+    line.append(labels[i]+' · '+fmt(v)+' kr'+(positive?' · '+fmt(share)+' %':''))
+  })
+  ring.style.background=positive?'conic-gradient('+stops.join(',')+')':'none'
+  ring.replaceChildren()
+  const center=add(ring,'div')
+  add(center,'b',fmt(Math.round(total))+' kr')
+  add(center,'small','per år')
+  el('costnote').textContent='Cirka '+fmt(Math.round(total/12))+' kr/mån. Delarna visas exklusive moms och all moms ligger i en egen post. Kalkylen gäller nuvarande avtal med valda priser under ett helt år.'
+}
+function projected(rows,kwh){
+  if([2000,5000,20000].includes(kwh))return rows.filter(r=>r[1]===kwh)
+  const groups=new Map()
+  for(const r of rows){
+    const key=JSON.stringify([r[0],r[2],r[3],r[6]])
+    if(!groups.has(key))groups.set(key,[])
+    groups.get(key).push(r)
+  }
+  const out=[]
+  for(const group of groups.values()){
+    group.sort((a,b)=>Math.abs(a[1]-kwh)-Math.abs(b[1]-kwh))
+    const [a,b]=group
+    let cost=a[4]*kwh/100
+    if(b&&a[1]!==b[1]){
+      const slope=(b[5]-a[5])/(b[1]-a[1])
+      const fee=a[5]-slope*a[1]
+      if(slope>=0&&fee>=-2)cost=Math.max(0,fee)+slope*kwh
+    }
+    const row=a.slice()
+    row[1]=kwh
+    row[4]=100*cost/kwh
+    row[5]=Math.round(cost)
+    out.push(row)
+  }
+  return out.sort((a,b)=>a[5]-b[5]).filter((r,i,all)=>all.slice(0,i).filter(x=>x[2]===r[2]&&x[0]===r[0]).length<5)
+}
+
 function render(){
   const p=Object.fromEntries(fields.map(f=>[f.id,f.value]))
   localStorage.elprofil=JSON.stringify(p)
   el('summary').textContent=[p.company,p.kind,p.area,fmt(+p.usage)+' kWh/år','Ändra'].join('  ·  ')
-  if(!logs.length)return
-  const base=el('profile').checkValidity()?Math.round(p.price*p.usage/100+p.fee*12):null
+  const validUsage=el('usage').checkValidity()
+  const net=network(validUsage?+p.usage:0)
+  const fees=net?.total||0
+  const base=el('profile').checkValidity()?p.price*p.usage/100+p.fee*12:null
+  breakdown(p,net,base)
+  el('estimate').textContent=!validUsage?'Ange ett positivt heltal i kWh.':([2000,5000,20000].includes(+p.usage)?'':'Uppskattning för egen förbrukning. Samma leverantör och bindningstid vid två referensnivåer används för att uppskatta fast och rörlig del. Vid en enda nivå används dess jämförpris inklusive avgifter. Kontrollera offert innan byte. ')
+    +(net?'Kr/år inkluderar nät och skatt. Öre/kWh och prisgrafen avser enbart elhandel. Vid byte är nät och skatt oförändrade.':'')
+  if(!validUsage||!logs.length){
+    for(const id of ['cards','offers','chart','info'])el(id).replaceChildren()
+    return
+  }
+  const normalized=logs.map(l=>projected(l[2].filter(r=>r[0]===p.area),+p.usage))
   const green=el('green').value, vendor=el('vendor'),old=vendor.value
   const matches=r=>r[0]===p.area&&r[1]===+p.usage&&(!+p.term||r[2]===+p.term)
   const company=r=>r[3].split(' ·')[0]
   const names=new Set()
-  for(const log of logs)for(const r of log[2])if(matches(r))names.add(company(r))
+  for(const log of normalized)for(const r of log)if(matches(r))names.add(company(r))
   vendor.replaceChildren(new Option('Alla leverantörer',''))
   for(const n of [...names].sort((a,b)=>a.localeCompare(b,'sv')))vendor.add(new Option(n,n))
   vendor.value=names.has(old)?old:''
   const filter=r=>matches(r)&&(!vendor.value||company(r)===vendor.value)&&
     (!green||green===r[6]||(green==='renew'&&['Förnybar','Bra Miljöval'].includes(r[6])))
   const index=el('day').selectedIndex
-  const [day,stamp,raw]=logs[index]
-  const list=raw.filter(filter).map(r=>[...r,base===null?null:base-r[5]])
+  const [day,stamp]=logs[index]
+  const raw=normalized[index]
+  const list=raw.filter(filter).map(r=>[...r,base===null?null:Math.round(base-r[5])])
   const best=list.reduce((a,b)=>!a||b[5]<a[5]?b:a,null)
   el('info').textContent=[p.area,fmt(+p.usage)+' kWh/år',list.length+' avtal','Källans uppdatering '+stamp].join(' · ')
   el('cards').replaceChildren()
@@ -160,9 +316,9 @@ function render(){
     add(a,'strong',value)
     add(a,'span',note)
   }
-  card(p.company,base===null?'Fyll i pris':fmt(base)+' kr/år',p.kind)
+  card(p.company,base===null?'Fyll i pris':fmt(Math.round(base+fees))+' kr/år',p.kind)
   if(best){
-    card('Lägsta fasta kostnad',fmt(best[5])+' kr/år',best[3]+' · '+best[2]+' år')
+    card('Lägsta fasta kostnad',fmt(Math.round(best[5]+fees))+' kr/år',best[3]+' · '+best[2]+' år')
     card(best[9]<0?'Merkostnad':'Möjlig besparing',base===null?'—':fmt(Math.abs(best[9]))+' kr/år','Jämfört med ditt avtal')
   }
   Array.from(el('heads').children).forEach((th,i)=>{
@@ -181,14 +337,36 @@ function render(){
     const origin=add(tr,'td')
     if(r[6]==='Ej verifierat')origin.textContent=r[6]
     else link(origin,r[6],r[8])
-    for(const text of [r[2]+' år',fmt(r[4]),fmt(r[5]),base===null?'—':fmt(r[9])+' kr'])add(tr,'td',text)
+    for(const text of [r[2]+' år',fmt(r[4]),fmt(Math.round(r[5]+fees)),base===null?'—':fmt(r[9])+' kr'])add(tr,'td',text)
   }
   const days=+el('period').value
-  const points=logs.slice(index).filter(l=>!days||Date.parse(day)-Date.parse(l[0])<days*86400000)
-    .map(l=>statistics(l[0],l[2].filter(filter))).filter(Boolean).reverse()
+  const points=[]
+  for(let j=index;j<logs.length;j++){
+    if(days&&Date.parse(day)-Date.parse(logs[j][0])>=days*86400000)break
+    const point=statistics(logs[j][0],normalized[j].filter(filter))
+    if(point)points.unshift(point)
+  }
   draw(points)
 }
-document.oninput=render
+document.oninput=e=>{
+  if(el('network').contains(e.target)||e.target.id==='area')setupGrid(e.target.id)
+  render()
+}
+async function loadGrid(){
+  try{
+    const response=await fetch('/grid')
+    const data=await response.json()
+    const first=!gridData
+    gridData=data
+    setupGrid(first?'init':'update')
+    render()
+  }catch(err){
+    el('source').textContent='Kunde inte läsa nätuppgifter.'
+    console.error(err)
+  }
+  setTimeout(loadGrid,gridData&&Object.keys(gridData.prices).length>=4?300000:10000)
+}
+loadGrid()
 async function refresh(){
   try{
     const response=await fetch('/data')
