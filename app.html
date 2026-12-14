@@ -12,6 +12,16 @@ td small{display:block}.row label{min-width:130px}#chart details{padding:0}
 #ring div{width:145px;height:145px;border-radius:50%;display:grid;align-content:center;background:white;text-align:center}
 #parts{line-height:2;font-variant-numeric:tabular-nums}input:read-only:not([type=checkbox]){background:#edf3ee}
 #netnote{font-weight:600}#source{color:#185448}
+#monthBars{display:flex;gap:7px;min-width:610px;margin:18px 0}
+#monthBars>div{flex:1;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+#monthBars .bar{height:150px;display:flex;flex-direction:column;justify-content:end;margin:5px auto;width:70%;background:#f4f7f5}
+.measured{background:#136459}.inferred{background:repeating-linear-gradient(45deg,#b2d8cf 0 5px,#daeee8 5px 9px)}
+.charging{background:#e5a041}
+#monthRows input{width:108px;padding:6px;margin:0 0 0 auto;text-align:right}
+#monthRows td{padding:5px 9px}
+#monthStatus{padding:12px;background:#edf5ef;border-radius:10px;font-weight:600}
+#monthStatus.warn{color:#953d12;background:#fff3dd}
+#applyMonths:disabled{background:#e2ebe6;color:#4a665a;cursor:default}
 </style>
 <header>ϟ Elkollen <small id="stamp"></small></header><h1>Jämför elavtal</h1>
 <details id="settings" open><summary id="summary">Ditt avtal</summary>
@@ -25,6 +35,24 @@ td small{display:block}.row label{min-width:130px}#chart details{padding:0}
 <label>Sök fast pris<select id="term"><option value="0">Alla bindningstider<option value="1">1 år<option value="2">2 år<option value="3">3 år</select></label>
 </form>
 <p>Ange elhandelspriser inklusive moms. För tim- och kvartspris kan du dela årets elhandelskostnad efter avdrag för fasta avgifter med antalet kWh och multiplicera med 100. Utelämna elnät och energiskatt. Uppgifterna sparas automatiskt i den här webbläsaren.</p></details>
+<details id="monthly">
+<summary id="monthSummary">Förbrukning per månad</summary>
+<div class="row" style="margin-top:16px">
+<label>Period<select id="windowMonths"><option value="rolling">Senaste 12 avslutade månaderna</option></select></label>
+<button id="monthCsv">↓ Förbrukning · CSV</button>
+</div>
+<p id="monthRange"></p>
+<div class="legend"><span style="color:#136459">● Inmatat</span><span style="color:#477770">▧ Uppskattat</span><span style="color:#9a520a">● Varav elbil</span></div>
+<div class="scroll"><div id="monthBars"></div></div>
+<div id="monthStatus" aria-live="polite"></div>
+<p>Fyll i total köpt el inklusive hemmaladdning. Elbilens kWh ingår i totalen. Tomt fält betyder okänt, skriv 0 om du inte laddat. Du kan ändra samma månad i båda vyerna.</p>
+<details style="padding:0"><summary>Fyll i eller granska månadsvärden</summary>
+<div class="scroll"><table id="readings">
+<thead><tr><th>Månad</th><th>Totalt · kWh</th><th>Varav elbil</th><th>Övrigt</th><th>Använt i grafen</th></tr></thead>
+<tbody id="monthRows"></tbody></table></div></details>
+<div class="row"><button id="applyMonths" class="download">Använd summan i jämförelsen</button><small id="monthHint"></small></div>
+<p>För månader utan mätvärde reserveras först angiven laddning. Återstående årsförbrukning fördelas jämnt per kalenderdag på de tomma månaderna. Ingen temperaturjustering eller automatisk mätaravläsning görs. Uppgifterna sparas lokalt i den här webbläsaren.</p>
+</details>
 <section id="network">
 <div class="row"><h2>Elnät och skatt</h2><label><input id="include" type="checkbox" style="display:inline;width:auto"> Räkna med i årskostnaden</label></div>
 <div class="grid">
@@ -278,7 +306,127 @@ function projected(rows,kwh){
   return out.sort((a,b)=>a[5]-b[5]).filter((r,i,all)=>all.slice(0,i).filter(x=>x[2]===r[2]&&x[0]===r[0]).length<5)
 }
 
+const monthPicker=el('windowMonths')
+const meterData=JSON.parse(localStorage.elMonths||'{}')
+const [thisYear,thisMonth]=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Stockholm',year:'numeric',month:'2-digit'}).format(new Date()).split('-').map(Number)
+for(let year=thisYear;year>=2000;year--)monthPicker.add(new Option('Kalenderår '+year,year))
+if(localStorage.elWindow)monthPicker.value=localStorage.elWindow
+if(monthPicker.selectedIndex<0)monthPicker.selectedIndex=0
+let months=[]
+function buildMonths(){
+  const rolling=monthPicker.value==='rolling'
+  const start=rolling?thisYear*12+thisMonth-13:Number(monthPicker.value)*12
+  const body=el('monthRows')
+  body.replaceChildren()
+  months=Array.from({length:12},(_,i)=>{
+    const year=Math.floor((start+i)/12),m=(start+i)%12
+    const key=year+'-'+String(m+1).padStart(2,'0')
+    const name=['Jan','Feb','Mar','Apr','Maj','Jun','Jul','Aug','Sep','Okt','Nov','Dec'][m]
+    const row=add(body,'tr')
+    add(row,'td',name+' '+year)
+    function field(type,label){
+      const input=add(add(row,'td'),'input')
+      input.type='number'
+      input.min='0'
+      input.step='0.01'
+      input.placeholder='–'
+      input.value=meterData[key]?.[type]??''
+      input.setAttribute('aria-label',label+' '+key)
+      input.oninput=()=>{
+        if(!input.validity.badInput){
+          meterData[key]??={}
+          meterData[key][type]=input.value
+          localStorage.elMonths=JSON.stringify(meterData)
+        }
+        showMonths()
+      }
+      return input
+    }
+    return {key,name,days:new Date(Date.UTC(year,m+1,0)).getUTCDate(),
+      total:field('total','Totalt'),ev:field('ev','Elbil'),other:add(row,'td'),used:add(row,'td')}
+  })
+  el('monthRange').textContent=months[0].key+' – '+months[11].key+' · kWh per månad'
+  showMonths()
+}
+function monthlyPlan(items,annual){
+  const missing=items.filter(x=>x.total===null)
+  const days=missing.reduce((s,x)=>s+x.days,0)
+  const minimum=items.reduce((s,x)=>s+(x.total??x.ev??0),0)
+  if(days&&(!annual||minimum>annual))return null
+  let remaining=annual-minimum,weight=days
+  return items.map(x=>{
+    if(x.total!==null)return x.total
+    const estimate=Math.round(remaining*x.days/weight)
+    remaining-=estimate
+    weight-=x.days
+    return (x.ev??0)+estimate
+  })
+}
+function showMonths(){
+  const annual=el('usage').checkValidity()?Math.round(+el('usage').value*100):0
+  const bars=el('monthBars'),status=el('monthStatus')
+  const value=node=>node.value===''?null:Math.round(+node.value*100)
+  const items=months.map(m=>({days:m.days,total:value(m.total),ev:value(m.ev)}))
+  const count=items.filter(x=>x.total!==null).length
+  const recorded=items.filter(x=>x.ev!==null)
+  const car=recorded.reduce((sum,x)=>sum+x.ev,0)
+  const invalid=months.find((m,i)=>{
+    const {total,ev}=items[i]
+    return !m.total.validity.valid||!m.ev.validity.valid||(total!==null&&ev>total)
+  })
+  const plan=invalid?null:monthlyPlan(items,annual)
+  const sum=plan?.reduce((a,b)=>a+b,0)||0
+  const peak=Math.max(1,...(plan||[]))
+  bars.replaceChildren()
+  months.forEach((m,i)=>{
+    const {total,ev}=items[i],used=plan?.[i]
+    m.used.textContent=plan?(total===null?'≈ ':'')+fmt(used/100):'—'
+    m.other.textContent=plan&&ev!==null?fmt((used-ev)/100):'—'
+    if(!plan)return
+    const col=add(bars,'div')
+    col.title=m.key+' · '+m.used.textContent+' kWh'
+    add(col,'span',fmt(used/100))
+    const bar=add(col,'div')
+    bar.className='bar'
+    for(const [cls,n] of [[total===null?'inferred':'measured',used-(ev??0)],['charging',ev??0]]){
+      const segment=add(bar,'div')
+      segment.className=cls
+      segment.style.height=n/peak*100+'%'
+    }
+    add(col,'span',m.name)
+  })
+  el('monthSummary').textContent='Förbrukning per månad · '+count+'/12 inmatade · Elbil och hushåll'
+  status.className=plan?'':'warn'
+  const carText=recorded.length?' · Elbil '+fmt(car/100)+' kWh ('+(recorded.length===12&&sum?fmt(car/sum*100)+' %':recorded.length+'/12 månader angivna')+')':' · Elbil ej angiven'
+  status.textContent=invalid?invalid.key+' · Ange positiva tal eller noll med högst två decimaler. Elbilen får inte överstiga totalen.':
+    !plan?'Kontrollera årsförbrukningen. Den måste täcka inmatade värden, eller fyll i alla tolv totaler.':
+    fmt(sum/100)+' kWh totalt · '+(12-count)+' månader uppskattade'+carText
+  el('monthCsv').disabled=!plan
+  el('applyMonths').disabled=!plan||count!==12||Math.round(sum/100)<1
+  el('monthHint').textContent=count===12&&plan?'Jämförelsen använder '+fmt(annual/100)+' kWh. Summan avrundas till hela kWh.':'Ange alla tolv totaler för att använda summan.'
+  el('applyMonths').onclick=()=>{
+    el('usage').value=Math.round(sum/100)
+    render()
+  }
+  el('monthCsv').onclick=()=>{
+    const csv=[['Månad','Total kWh','Underlag','Elbil kWh','Övrigt kWh'],...months.map((m,i)=>{
+      const x=items[i],decimal=n=>String(n/100).replace('.',',')
+      return [m.key,decimal(plan[i]),x.total===null?'Uppskattat':'Inmatat',x.ev===null?'':decimal(x.ev),x.ev===null?'':decimal(plan[i]-x.ev)]
+    })].map(row=>row.join(';')).join('\r\n')
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}))
+    a.download='forbrukning-'+months[0].key+'-'+months[11].key+'.csv'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  }
+}
+monthPicker.oninput=()=>{
+  localStorage.elWindow=monthPicker.value
+  buildMonths()
+}
+buildMonths()
 function render(){
+  showMonths()
   const p=Object.fromEntries(fields.map(f=>[f.id,f.value]))
   localStorage.elprofil=JSON.stringify(p)
   el('summary').textContent=[p.company,p.kind,p.area,fmt(+p.usage)+' kWh/år','Ändra'].join('  ·  ')
@@ -349,6 +497,7 @@ function render(){
   draw(points)
 }
 document.oninput=e=>{
+  if(el('monthly').contains(e.target))return
   if(el('network').contains(e.target)||e.target.id==='area')setupGrid(e.target.id)
   render()
 }

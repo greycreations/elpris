@@ -75,3 +75,9 @@ Välj kommun, nätägare och huvudsäkring. Markera Räkna med i årskostnaden. 
 Automatisk hämtning av enkla säkringstariffer från Härryda Energi, Lerum Nät, Mölndal Energi Nät och Vattenfall Eldistribution sker vid start och dagligen. Källor finns i grid.py och länkas i appen. Senaste prislista sparas i /data/grid.json. Vid fel visas eventuell sparad tariff och hämtningen upprepas varje timme. För andra bolag, tariffmodeller och säkringar väljer du Egna avgifter. Avgifter i profilen är inklusive moms. Höglast, effekt och tidsdifferentiering beräknas inte automatiskt.
 
 Årskostnaden använder samma aktuella nätavgifter och skatt även när ett äldre elhandelsdatum visas. Skattesatser för hushåll 2026 och 2027 inklusive eventuell nedsättning enligt [Skatteverket](https://www.skatteverket.se/elskatt) kan justeras. För andra år anges skatt manuellt. Cirkeldiagrammet separerar moms från övriga delar och avser ditt eget avtal.
+
+## Förbrukning per månad
+
+Öppna Förbrukning per månad och välj de senaste tolv avslutade månaderna eller ett kalenderår. Under Fyll i eller granska månadsvärden anger du köpt el i kWh inklusive elbilens laddning och därav hur mycket som var hemmaladdning. Tomt är okänt, noll är ett registrerat värde. Månaderna delas mellan vyerna och sparas i webbläsaren per adress. Exportera separat CSV för att behålla en kopia.
+
+Mätvärden går före uppskattningar. För saknade månader avsätts först den laddning som redan angivits för dem. Resten av årsförbrukningen fördelas efter antalet kalenderdagar i dessa månader. Uppskattningarna använder den aktuella årsvolymen även för äldre perioder, utan klimatmodell. När alla tolv totaler finns kan du kopiera summan avrundad till hela kWh till avtalsjämförelsen. Ändringar av månadsvärden kräver ett nytt klick för att påverka jämförelsen.
