@@ -1,6 +1,6 @@
 services:
   elkollen:
-    build: .
+    build: "${BUILD_CONTEXT:-https://github.com/greycreations/elpris.git#main}"
     restart: unless-stopped
     ports:
       - "${BIND_IP:-127.0.0.1}:${PORT:-8764}:8764"

@@ -4,10 +4,27 @@ Jämför ditt eget elhandelspris med fasta avtal från [Kollaelpris](https://www
 
 ## Ubuntu med Docker och Compose
 
+### Installation med bara docker-compose.yml
+
+Skapa en mapp för appen eller återanvänd din befintliga projektmapp. Kör i den mappen:
+
+    curl -fsSL https://raw.githubusercontent.com/greycreations/elpris/main/docker-compose.yml -o docker-compose.yml
+    sudo docker compose up -d --build --wait
+    sudo docker compose ps
+
+Docker hämtar Dockerfile och appen från main i GitHub vid bygget. Det kräver internetåtkomst. Om du redan har en egen Compose-fil, säkerhetskopiera den innan du ersätter den. Behåll mappnamn, projektnamn och .env så att samma volym och port används.
+
+Om du ser felet "failed to read dockerfile" kör du sannolikt den gamla filen med build: . eller har BUILD_CONTEXT satt till en lokal mapp. Kontrollera med sudo docker compose config. För installation med bara YAML-filen ska build.context peka på GitHub. Om flera Compose-filer finns, välj den nya uttryckligen med sudo docker compose -f docker-compose.yml up -d --build --wait.
+
+### Bygg från en lokal klon
+
     git clone https://github.com/greycreations/elpris.git
     cd elpris
-    docker compose up -d --build
-    docker compose ps
+    sudo env BUILD_CONTEXT=. docker compose up -d --build --wait
+
+Använd samma BUILD_CONTEXT=. vid varje lokalt bygge för att inkludera egna kodändringar.
+
+### Öppna appen
 
 Öppna http://127.0.0.1:8764 på servern. För åtkomst från en annan dator i ett betrott hemnät, ange Ubuntu-maskinens LAN-adress i filen .env i projektmappen. Exempel med en fiktiv adress:
 
@@ -22,7 +39,7 @@ Kör sedan docker compose up -d och öppna http://192.168.1.50:8764 från datorn
 
 ## Drift
 
-Första hämtningen sker vid tom databas. Därefter körs kontrollen kl. 18.30 svensk tid, med nya försök var 30:e minut vid fel. En lyckad hämtning per kalenderdag. Om en hel dag saknas hämtas aktuella priser vid nästa start. Historiska luckor fylls inte i. Källans sidstruktur kan ändras. Kontrollera källans datum i appen och ladda om sidan för färska priser.
+Första hämtningen sker vid tom databas. Därefter körs kontrollen kl. 18.30 svensk tid, med nya försök var 30:e minut vid fel. En lyckad hämtning per kalenderdag. Om en hel dag saknas hämtas aktuella priser vid nästa start. Historiska luckor fylls inte i. Källans sidstruktur kan ändras. Kontrollera källans datum i appen. Sidan läser automatiskt om prisloggen.
 
 SQLite ligger i den namngivna volymen priser under /data. Behåll mappnamnet och volymen vid uppdateringar. docker compose down -v raderar historiken. Profilen sparas separat i webbläsaren per adress. Inga uppgifter från en tidigare Windows-installation importeras automatiskt.
 
@@ -31,10 +48,11 @@ SQLite ligger i den namngivna volymen priser under /data. Behåll mappnamnet och
 
 Hälsokontrollen testar webbservern och databasen. Kontrollera insamlingsfel i loggen. Containern startar om automatiskt när Docker startar om, förutsatt att den inte stoppats manuellt.
 
-Uppdatera med:
+Uppdatera appen med den fristående Compose-filen:
 
-    git pull --ff-only
-    docker compose up -d --build
+    sudo docker compose up -d --build --wait
+
+För en lokal klon, kör git pull --ff-only och bygg sedan med BUILD_CONTEXT=. enligt ovan.
 
 ## Jämförelse och historik
 
