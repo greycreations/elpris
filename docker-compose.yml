@@ -1,0 +1,24 @@
+services:
+  elkollen:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${PORT:-8764}:8764"
+    volumes:
+      - priser:/data
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8764/health',timeout=3)"]
+      interval: 60s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  priser:

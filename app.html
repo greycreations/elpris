@@ -1,0 +1,70 @@
+<!doctype html><html lang="sv"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Elkollen</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:4%;background:#f3f5ef;color:#143d37;font:16px/1.5 system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{font-weight:750;font-size:23px}small,footer,p{font-size:14px;color:#516964}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.05em;margin:28px 0 15px}h2{font-size:20px;margin:0 0 15px}section,details{padding:22px;border-radius:20px;background:white;margin:16px 0;overflow:auto}summary{cursor:pointer;font-weight:650}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:16px;margin-top:16px}label{font-size:14px}input,select{display:block;width:100%;padding:10px;border:1px solid #ccd7d2;border-radius:9px;font:inherit;background:white;color:inherit;margin-top:5px}article{padding:22px;background:#123f37;color:white;border-radius:18px}article:nth-child(2){background:#d6f692;color:#143d37}strong{display:block;font-size:30px;letter-spacing:-1px;margin:6px 0}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:13px 9px;border-bottom:1px solid #edf0ea}th{font-size:13px;color:#56746d}td:first-child,th:first-child{text-align:left}tbody tr:first-child{background:#eff9df}a{color:inherit}#error{color:#a53611}.row select{width:auto}svg{width:100%;height:130px}footer{margin:24px 0}
+</style>
+<header>ϟ Elkollen <small id="stamp"></small></header><h1>Jämför elavtal</h1>
+<details id="settings" open><summary id="summary">Ditt avtal</summary>
+<form id="profile" class="grid">
+<label>Leverantör<input id="company" value="Tibber" required maxlength=60></label>
+<label>Nuvarande avtal<select id="kind"><option>Kvartspris<option>Timpris<option>Rörligt månadspris<option>Fast pris<option>Mixavtal</select></label>
+<label>Elpris i öre/kWh<input id="price" type=number step=any required placeholder="Ditt snitt inkl. påslag"></label>
+<label>Fast avgift i kr/mån<input id="fee" type=number step=any min=0 required placeholder="Ange även om 0"></label>
+<label>Elområde<select id="area"><option>SE1<option>SE2<option selected>SE3<option>SE4</select></label>
+<label>Årsförbrukning i kWh<select id="usage"><option value="2000">2 000<option value="5000" selected>5 000<option value="20000">20 000</select></label>
+<label>Sök fast pris<select id="term"><option value="0">Alla bindningstider<option value="1">1 år<option value="2">2 år<option value="3">3 år</select></label>
+</form>
+<p>Ange elhandelspriser inklusive moms. För tim- och kvartspris kan du dela årets elhandelskostnad efter avdrag för fasta avgifter med antalet kWh och multiplicera med 100. Utelämna elnät och energiskatt. Uppgifterna sparas automatiskt i den här webbläsaren.</p></details>
+<div id="error"></div><div class="grid" id="cards"></div>
+<section><div class="row"><h2>Fasta elavtal</h2><select aria-label="Loggdatum" id="day"></select></div>
+<p id="info"></p><table><thead><tr><th>Leverantör<th>Bindning<th>Öre/kWh<th>Kr/år<th>Du sparar/år</thead><tbody id="offers"></tbody></table>
+<p>Jämförpriset inkluderar fasta avgifter. Minus betyder att det fasta avtalet kostar mer. Beräkningen antar att ditt angivna snittpris består under året.</p></section>
+<section><div class="row"><h2>Prisutveckling</h2><select id="vendor" aria-label="Leverantör i historik"></select></div>
+<p>Lägsta jämförpris per loggdag för valt elområde, förbrukning och bindningstid. Dagar utan träff utelämnas.</p><div id="chart"></div></section>
+<footer>Priser från <a href="https://www.kollaelpris.se/sv/fast-elpris">kollaelpris.se</a> · Upp till fem avtal per bindningstid och förbrukningsnivå. Kontrollera tillgänglighet för ditt postnummer, startdatum och villkor på <a href="https://www.elpriskollen.se/">Elpriskollen</a> före byte.</footer>
+<script>
+const el=id=>document.getElementById(id), fields=Array.from(el('profile').elements),fmt=n=>n.toLocaleString('sv-SE',{maximumFractionDigits:1}),add=(p,t,v)=>{let a=document.createElement(t);a.textContent=v;p.append(a);return a}
+let logs=[],saved=JSON.parse(localStorage.elprofil||'{}')
+for(let f of fields)if(f.id in saved)f.value=saved[f.id]
+el('settings').open=!el('profile').checkValidity()
+el('profile').onsubmit=e=>e.preventDefault()
+function render(){
+let p=Object.fromEntries(fields.map(f=>[f.id,f.value]))
+localStorage.elprofil=JSON.stringify(p)
+el('summary').textContent=[p.company,p.kind,p.area,fmt(+p.usage)+' kWh/år','Ändra'].join('  ·  ')
+if(!logs.length)return
+let base=el('profile').checkValidity()?Math.round(p.price*p.usage/100+p.fee*12):null
+let rows=logs.map(l=>l[2].filter(r=>r[0]==p.area&&r[1]==p.usage&&(!+p.term||r[2]==p.term)).sort((a,b)=>a[5]-b[5]))
+let i=el('day').selectedIndex,list=rows[i],best=list[0]
+el('info').textContent=p.area+' · '+fmt(+p.usage)+' kWh/år · Källans uppdatering '+logs[i][1]
+el('cards').replaceChildren()
+function card(title,value,note){let a=add(el('cards'),'article',title);add(a,'strong',value);add(a,'span',note)}
+card(p.company,base===null?'Fyll i pris':fmt(base)+' kr/år',p.kind)
+card('Lägsta fasta kostnad',fmt(best[5])+' kr/år',best[3]+' · '+best[2]+' år')
+card(base!==null&&base<best[5]?'Merkostnad':'Möjlig besparing',base===null?'—':fmt(Math.abs(base-best[5]))+' kr/år','Jämfört med ditt avtal')
+el('offers').replaceChildren()
+for(let r of list){let tr=add(el('offers'),'tr','');for(let v of [r[3],r[2]+' år',fmt(r[4]),fmt(r[5]),base===null?'—':fmt(base-r[5])+' kr'])add(tr,'td',v)}
+let v=el('vendor'),old=v.value
+v.replaceChildren(new Option('Alla leverantörer',''))
+for(let n of [...new Set(rows.flat().map(r=>r[3]))].sort())v.add(new Option(n,n))
+v.value=old;if(v.selectedIndex<0)v.selectedIndex=0
+let pts=rows.map((rs,j)=>[logs[j][0],rs.find(r=>!v.value||r[3]==v.value)?.[4]]).filter(x=>x[1]!=null).reverse()
+let chart=el('chart');chart.replaceChildren()
+if(pts.length>1){
+let vals=pts.map(x=>x[1]),min=Math.min(...vals),max=Math.max(...vals)
+let line=vals.map((n,j)=>[5+790*j/(vals.length-1),115-100*(n-min)/(max-min||1)].join(',')).join(' ')
+chart.innerHTML='<svg viewBox="0 0 800 130" preserveAspectRatio="none"><polyline fill="none" stroke="#008268" stroke-width="4" points="'+line+'"/></svg>'
+add(chart,'p',pts[0][0]+' – '+pts.at(-1)[0]+' · Lägst '+fmt(min)+' · Högst '+fmt(max)+' öre/kWh')
+}else add(chart,'p','Grafen visas när två dagar med priser finns.')
+let d=add(chart,'details','');add(d,'summary','Dagliga priser · '+pts.length+' dagar')
+for(let [date,n] of pts.reverse())add(d,'div',date+'  ·  '+fmt(n)+' öre/kWh')
+}
+document.oninput=render
+fetch('/data').then(r=>r.json()).then(data=>{
+if(!data.length){el('stamp').textContent='Hämtar första prislistan…';setTimeout(()=>location.reload(),5000);return} logs=data.filter(x=>!x[3])
+if(data[0]?.[3])el('error').textContent='Hämtningen misslyckades. '+data[0][3]
+for(let l of logs)el('day').add(new Option(l[0]))
+el('stamp').textContent=logs.length?'Senast loggat '+logs[0][0]:'Inga sparade priser'
+render()
+}).catch(()=>el('error').textContent='Kunde inte läsa prisloggen. Öppna via Starta.cmd.')
+</script></html>
+
