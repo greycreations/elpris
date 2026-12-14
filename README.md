@@ -35,3 +35,15 @@ Uppdatera med:
 
     git pull --ff-only
     docker compose up -d --build
+
+## Jämförelse och historik
+
+Klicka på en kolumnrubrik för att sortera. Klicka igen för att vända ordningen. Lägsta årskostnad är markerad oavsett sortering. Leverantör och ursprung filtrerar både tabellen och diagrammet. Varje matchande avtal räknas en gång per dag, även när samma bolag erbjuder flera bindningstider. Diagrammet visar lägsta pris, aritmetiskt medelvärde och högsta pris i urvalet. Priserna representerar endast källans topplistor. Ett avtals frånvaro betyder inte att det har upphört.
+
+CSV-knappen hämtar hela historiken inklusive eventuella fel, utan aktiva filter. Filen använder UTF-8 med BOM, semikolon och decimalkomma. Egna profiluppgifter ligger kvar i webbläsaren. Sidan hämtar om loggen var femte minut.
+
+Leverantörslänkar och uppgifter om grundprodukten i suppliers.json granskades 2026-12-14. Dessa uppdateras manuellt. Produktens uttryckliga beteckning hos Kollaelpris har företräde. Förnybar el och fossilfri el är separata kategorier i filtret. Bra Miljöval kräver uttrycklig märkning. Okänt ursprung innebär inte att elen saknar miljöegenskaper. Kontrollera alltid tillval och pris på avtalssidan. För nya bolag utan katalogpost används källans bolagssida om den finns.
+
+Nya prisrader sparar kategorin och länkarna vid insamling. Äldre sexfältsposter läses utan att ändras och kompletteras från aktuell katalog vid visning och export. Det är ingen verifiering av historiska avtalsvillkor. Behåll volymen vid uppgradering.
+
+Kör lokala regressionstester med python -m unittest. De använder en tillfällig SQLite-databas.
